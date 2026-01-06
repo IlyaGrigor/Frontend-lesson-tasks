@@ -1,14 +1,17 @@
-import {Task} from "./App.tsx";
+import {FilterValues, Task} from "./App.tsx";
 import { Button } from "./Button.tsx";
+import {TaskToRender} from "./TaskToRender.tsx";
 
 type Props = {
     title: string
     tasks: Task[]
     date?: string
+    deleteTask: (taskId: number) => void;
+    changeFilter: (Filter: FilterValues) => void;
 }
 
 
-export const TodolistItem = ({title, tasks, date}: Props) => {
+export const TodolistItem = ({title, tasks, date, deleteTask, changeFilter}: Props) => {
     return (
         <div>
             <h3>{title}</h3>
@@ -16,23 +19,11 @@ export const TodolistItem = ({title, tasks, date}: Props) => {
                 <input/>
                 <Button title={'+'}/>
             </div>
-            {tasks.length === 0
-            ? <span>No tasks found.</span>
-            : <ul>
-                    {tasks.map((task) => {
-                        // debugger
-                        return (
-                            <li key={task.id}>
-                                <input type="checkbox" checked={task.isDone}/>
-                                <span>{task.title}</span>
-                            </li>
-                        )
-                    })}
-                </ul>}
+            <TaskToRender tasks={tasks} deleteTask={deleteTask} />
             <div>
-                <Button title={'All'}/>
-                <Button title={'Active'}/>
-                <Button title={'Completed'}/>
+                <Button title={'All'} onClick={()=>changeFilter('all')}/>
+                <Button title={'Active'} onClick={()=>changeFilter('active')}/>
+                <Button title={'Completed'} onClick={()=>changeFilter('completed')}/>
                 <div>{date}</div>
             </div>
         </div>
